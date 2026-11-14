@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43"><title>Ingresar | AsisU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/asisu.css?v=20261114-2}"><script th:src="@{/js/asisu.js}" defer></script>
+</head>
+<body class="login-page">
+<main class="login-layout">
+    <section class="brand-panel" aria-label="Presentación de AsisU">
+        <a class="brand brand-light" th:href="@{/}"><span class="brand-mark">A</span><span class="brand-word">AsisU<span class="brand-period">.</span></span></a>
+        <div class="brand-message"><span class="eyebrow eyebrow-light">PLATAFORMA ACADÉMICA</span>
+            <h1>La vida universitaria,<br><span>en un solo lugar.</span></h1>
+            <p>Una experiencia clara para acompañar cada clase, cada asistencia y cada logro.</p></div>
+        <div class="brand-footer"><span class="brand-footer-line"></span><span>Hecho para aprender y enseñar mejor</span></div>
+        <div class="brand-orbit orbit-one"></div><div class="brand-orbit orbit-two"></div>
+    </section>
+    <section class="login-panel"><div class="login-card">
+        <a class="brand brand-mobile" th:href="@{/}"><span class="brand-mark">A</span><span class="brand-word">AsisU<span class="brand-period">.</span></span></a>
+        <div class="login-heading"><span class="eyebrow">BIENVENIDO/A</span><h2>Inicia sesión</h2>
+            <p>Ingresa con tu cuenta institucional para continuar.</p></div>
+        <div class="alert alert-error" role="alert" th:if="${param.error}">Código o contraseña incorrectos, o cuenta desactivada.</div>
+        <div class="alert alert-success" role="status" th:if="${param.logout}">La sesión se cerró correctamente.</div>
+        <form class="login-form" th:action="@{/login}" method="post" autocomplete="on">
+            <label for="codigo">Código institucional</label><div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">ID</span>
+                <input id="codigo" name="codigo" type="text" maxlength="40" autocomplete="username" required autofocus>
+            </div>
+            <div class="password-label-row"><label for="contrasena">Contraseña</label><span class="form-note">Acceso seguro</span></div>
+            <div class="input-wrap"><span class="input-icon lock-icon" aria-hidden="true">●</span>
+                <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required></div>
+            <button class="button button-primary button-wide" type="submit"><span>Ingresar a AsisU</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        </form>
+        <div class="login-divider"><span>ACCESO UNIVERSITARIO</span></div>
+        <p class="login-caption">¿Necesitas ayuda? Contacta al área de soporte académico.</p>
+    </div><footer class="login-footer">© 2026 AsisU <span>·</span> Plataforma de gestión académica</footer></section>
+</main>
+</body></html>
